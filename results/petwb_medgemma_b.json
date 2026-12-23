@@ -1,0 +1,37 @@
+{
+  "983827-000087": {
+    "answer": "**FINDINGS:**\nThere is a focus of intensely increased FDG uptake in the mediastinum, specifically in the right paratracheal region (Slice 4). This corresponds to a right paratracheal lymph node. The heart and brain show physiologic uptake. No other abnormal FDG uptake is identified in the abdomen or pelvis.\n\n**IMPRESSION:**\nRight paratracheal lymphadenopathy. Given the location and intensity, the most likely primary malignancy is lung cancer (e.g., primary lung malignancy with nodal metastasis). Further evaluation with a contrast-enhanced CT of the chest is recommended to characterize the primary lesion.",
+    "seconds": 23.7,
+    "prompt_tokens": 3104,
+    "peak_mem_gb": 17.1,
+    "n_slices": 10
+  },
+  "983824-000107": {
+    "answer": "FINDINGS:\nThe study demonstrates a focal area of intense FDG uptake in the right posterior mediastinum, specifically in the region of the right paravertebral space/intercostal space (Slice 3, 4). The uptake is consistent with a primary malignancy. No other abnormal FDG uptake is identified in the head, neck, chest, abdomen, or pelvis. Physiologic uptake is noted in the brain, myocardium, and urinary excretion.\n\nIMPRESSION:\nFocal FDG-avid mass in the right posterior mediastinum, concerning for primary malignancy. Further evaluation with contrast-enhanced CT of the chest is recommended for anatomical characterization.",
+    "seconds": 7.7,
+    "prompt_tokens": 3076,
+    "peak_mem_gb": 17.1,
+    "n_slices": 10
+  },
+  "984005-000016": {
+    "answer": "FINDINGS:\nThe study demonstrates physiologic FDG uptake in the brain, myocardium, kidneys, and bladder. No abnormal FDG uptake is identified in the head, neck, chest, abdomen, or pelvis.\n\nIMPRESSION:\nNo evidence of malignancy.",
+    "seconds": 6.6,
+    "prompt_tokens": 3116,
+    "peak_mem_gb": 17.1,
+    "n_slices": 10
+  },
+  "983827-000076": {
+    "answer": "FINDINGS:\nThe study demonstrates physiologic FDG uptake in the brain, myocardium, kidneys, ureters, and bladder. No abnormal FDG uptake is identified in the head, neck, chest, abdomen, or pelvis.\n\nIMPRESSION:\nNo evidence of malignancy. The study is negative for FDG-avid metastatic disease.",
+    "seconds": 7.1,
+    "prompt_tokens": 3112,
+    "peak_mem_gb": 17.1,
+    "n_slices": 10
+  },
+  "983827-000080": {
+    "answer": "FINDINGS:\nThere is abnormal FDG uptake in the left axillary region (Slice 4) and the left mediastinum (Slice 5). The left axillary uptake is associated with a mass in the left axilla. The mediastinal uptake is associated with a mass in the left hilum.\n\nIMPRESSION:\nThe findings are consistent with metastatic disease from a primary malignancy, most likely breast cancer. The extent of disease includes the left axillary and mediastinal lymph nodes.",
+    "seconds": 7.3,
+    "prompt_tokens": 3116,
+    "peak_mem_gb": 17.1,
+    "n_slices": 10
+  }
+}

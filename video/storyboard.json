@@ -1,0 +1,215 @@
+[
+ {
+  "id": "01_title",
+  "layout": "title",
+  "title": "I ran MedGemma 2 on PET and SPECT scans, on my laptop",
+  "sub": "A personal research experiment · not for clinical use",
+  "say": [
+   "Google just released MedGemma 2, an open medical AI model that can read image volumes.",
+   "I wanted to see what it does with nuclear medicine."
+  ]
+ },
+ {
+  "id": "02_setup",
+  "layout": "bullets",
+  "title": "The setup",
+  "bullets": [
+   "MedGemma 2 26B-A4B, 4-bit, running locally with MLX",
+   "MacBook Pro M5 Pro, 24 GB: no cloud, no data leaves the laptop",
+   "Public, de-identified scans only",
+   "Loads in 10 seconds; reads a whole-body study in under 30 seconds"
+  ],
+  "say": [
+   "Everything ran locally on a MacBook Pro, with a 4-bit build of the 26 billion parameter model.",
+   "No cloud, and only public, de-identified data."
+  ]
+ },
+ {
+  "id": "02b_zero_shot",
+  "layout": "three_cards",
+  "title": "PET and SPECT aren't in its medical training",
+  "cards": [
+   [
+    "Trained on",
+    "Chest X-ray, CT, MRI, ultrasound, mammography, pathology, dermatology, ECG"
+   ],
+   [
+    "Not in the training",
+    "PET, SPECT, scintigraphy, SUV"
+   ],
+   [
+    "So this test is",
+    "Zero-shot: general imaging knowledge applied to a new modality"
+   ]
+  ],
+  "foot": "Source: Google's MedGemma 2 model card",
+  "say": [
+   "One caveat shapes everything that follows.",
+   "Google's model card lists many imaging types in MedGemma 2's medical training, but not PET or SPECT.",
+   "So this is a zero-shot test: how far does general medical imaging knowledge carry into nuclear medicine?"
+  ],
+  "colors": [
+   "GREEN",
+   "CORAL",
+   "TURQ"
+  ],
+  "card_h": 470
+ },
+ {
+  "id": "03_ge_scans",
+  "layout": "two_images",
+  "title": "Two scans from GE HealthCare systems",
+  "images": [
+   "images/pet_mip_coronal.png",
+   "images/card_short_axis.png"
+  ],
+  "captions": [
+   "Whole-body FDG PET · Discovery™ LS (ACRIN 6668, TCIA)",
+   "Rest perfusion SPECT · Discovery™ NM 530c (PhysioNet)"
+  ],
+  "say": [
+   "I started with two scans from GE HealthCare systems: a whole-body FDG PET, and a rest myocardial perfusion SPECT from a CZT cardiac camera."
+  ]
+ },
+ {
+  "id": "04_2d_vs_3d",
+  "layout": "image_note",
+  "title": "2D views called the heart a lung cancer",
+  "image": "images/pet_mip_coronal.png",
+  "note": [
+   "2D views: \"focus in the left chest, suggestive of lung malignancy\"",
+   "That focus is normal heart muscle",
+   "3D slice stack: correctly called physiologic myocardium"
+  ],
+  "say": [
+   "With a few 2D views, MedGemma called the normal heart a left lung cancer.",
+   "When I gave it the full stack of slices, the way Google's own notebook does, it got the anatomy right."
+  ]
+ },
+ {
+  "id": "05_spect",
+  "layout": "three_cards",
+  "title": "Same SPECT, three runs, three answers",
+  "cards": [
+   [
+    "Run 1",
+    "Severe anterior, inferior and apical defect; dilated LV"
+   ],
+   [
+    "Run 2",
+    "Anterior defect, possible LAD infarct"
+   ],
+   [
+    "Run 3",
+    "Relatively normal study"
+   ]
+  ],
+  "foot": "Quantitative check with the expert myocardial outline: fairly uniform uptake, no large defect",
+  "say": [
+   "The cardiac study was less reassuring.",
+   "Three runs on the same SPECT gave three different answers, from a severe defect to normal.",
+   "A quantitative check showed fairly uniform uptake."
+  ]
+ },
+ {
+  "id": "06_reports",
+  "layout": "bullets",
+  "title": "Then I scored it against real reports",
+  "bullets": [
+   "PETWB-REP: whole-body FDG PET/CT with full radiologist reports",
+   "10 cases: 5 chosen, 5 picked at random",
+   "MedGemma saw PET images, age and sex only",
+   "Blind test: Claude read the same images first, before any report was opened"
+  ],
+  "say": [
+   "Next, I scored MedGemma against real radiologist reports, from the PETWB-REP dataset.",
+   "For a blind test, I also had Claude read the same images and write its answers down before any report was opened."
+  ]
+ },
+ {
+  "id": "07_blind",
+  "layout": "table",
+  "title": "Blind test: 5 random cases",
+  "head": [
+   "Case (report)",
+   "MedGemma 2",
+   "Claude"
+  ],
+  "rows": [
+   [
+    "Pancreatic cancer, liver and bone metastases",
+    "Partial",
+    "Partial"
+   ],
+   [
+    "Cervical cancer",
+    "Missed",
+    "Missed"
+   ],
+   [
+    "Right lung cancer, nodes",
+    "Correct",
+    "Correct"
+   ],
+   [
+    "Liver cancer (HCC)",
+    "Missed",
+    "Missed"
+   ],
+   [
+    "Lung cancer, widespread bone metastases",
+    "Partial",
+    "Correct"
+   ]
+  ],
+  "score": [
+   "2.0 / 5",
+   "2.5 / 5"
+  ],
+  "say": [
+   "In the blind test, MedGemma scored two out of five, and Claude two and a half.",
+   "Both missed the same two cases, which are hard on PET alone, without the CT."
+  ]
+ },
+ {
+  "id": "08_patterns",
+  "layout": "image_note",
+  "title": "Two patterns worth knowing",
+  "image": "images/pair_983827-000023.png",
+  "note": [
+   "Confident negatives: \"no evidence of malignancy\" on liver and cervical cancers",
+   "A bone blind spot: missed widespread skeletal metastases twice"
+  ],
+  "say": [
+   "Two patterns stood out.",
+   "MedGemma said no evidence of malignancy, with full confidence, on cancers it missed.",
+   "And it missed widespread bone metastases twice."
+  ]
+ },
+ {
+  "id": "09_takeaways",
+  "layout": "bullets",
+  "title": "What I take away",
+  "bullets": [
+   "Open models are now easy to test on your own modality",
+   "Fluent isn't the same as right: every output needs expert review",
+   "Nuclear medicine needs its own training and inputs: fine-tuning is the next step",
+   "10 cases is a start, not a study"
+  ],
+  "say": [
+   "My takeaways: these models are now easy to test on your own modality.",
+   "Fluent is not the same as right.",
+   "With no PET or SPECT training, nuclear medicine clearly needs its own fine-tuning and image preparation.",
+   "And ten cases is a start, not a study."
+  ]
+ },
+ {
+  "id": "10_close",
+  "layout": "title",
+  "title": "What would you test first?",
+  "sub": "Data: PETWB-REP (CC BY 4.0) · PhysioNet MPS (ODbL) · ACRIN 6668 / TCIA (CC BY 3.0)\nModel: MedGemma 2 under Google's HAI-DEF terms\nNarration and music generated locally (Kokoro-82M, MusicGen-small) · Views are my own",
+  "say": [
+   "What would you test first? Let me know in the comments."
+  ]
+ }
+]

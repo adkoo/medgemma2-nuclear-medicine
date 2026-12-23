@@ -1,0 +1,13 @@
+mlx-vlm==0.8.3
+pydicom
+nibabel
+numpy
+scipy
+pillow
+matplotlib
+remotezip
+# video only
+kokoro
+soundfile
+torch
+transformers

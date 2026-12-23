@@ -1,0 +1,7 @@
+work/
+data/
+*.nii.gz
+*.dcm
+__pycache__/
+.venv/
+*.safetensors
